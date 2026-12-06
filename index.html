@@ -1,42 +1,69 @@
 <!doctype html>
 <html lang="sr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <title>Almin's Diecast Garage</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b1020;--panel:#151f32;--line:#2b3850;--muted:#a5b1c5;--gold:#e8bd69;--text:#f5f7fb;--red:#a9434e}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2941 0,#0b1020 58%);color:var(--text);font:15px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-    header{padding:27px 16px 21px;border-bottom:1px solid var(--line);background:#0b1020cc}.wrap{max-width:1120px;margin:auto}
-    h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:.2px}.subtitle{margin:7px 0 0;color:var(--muted)}
-    .gold{color:var(--gold)}main{max-width:1120px;margin:auto;padding:20px 15px 55px}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat,.panel,.car{background:var(--panel);border:1px solid var(--line);border-radius:15px}
-    .stat{padding:14px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:5px}
-    .panel{padding:16px;margin:17px 0}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    h2{font-size:19px;margin:0 0 13px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}
-    input,select,textarea{background:#0b1425;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;max-width:100%}
-    .toolbar input{flex:1;min-width:170px}.toolbar select{min-width:135px}
-    button{border:0;border-radius:10px;padding:11px 15px;background:var(--gold);color:#1b1b1b;font-weight:750;cursor:pointer}
-    button.secondary{background:#2b3951;color:var(--text)}button.danger{background:var(--red);color:white}button:disabled{opacity:.55;cursor:wait}
-    .loginrow{display:grid;grid-template-columns:1fr 1fr auto;gap:9px}.loginrow input{width:100%;min-width:0}
-    .notice,.status{font-size:13px;line-height:1.5;color:var(--muted)}.status{margin-top:9px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-    .car{overflow:hidden}.photo{height:178px;background:#091221;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-    .photo img{width:100%;height:100%;object-fit:cover}.carbody{padding:13px}.car h3{margin:0 0 6px;font-size:17px}
-    .meta{font-size:13px;line-height:1.6;color:var(--muted)}.price{font-weight:750;color:var(--gold);margin-top:8px}
-    .tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:3px 8px;font-size:11px;color:var(--muted);margin:5px 4px 0 0}
-    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea{width:100%}
-    .field textarea{min-height:75px;resize:vertical}.full{grid-column:1/-1}.hidden{display:none!important}
-    .empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
-    .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
-    @media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.loginrow,.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar select{flex:1}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b20">
+<title>Almin's Diecast Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#090b20;--panel:#14172d;--line:#34345b;--muted:#b6b4d0;--pink:#ff4fa3;--cyan:#39e5e6;--gold:#ffd477;--text:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:linear-gradient(180deg,#17133e 0%,#56265e 42%,#f16a83 72%,#15132c 100%);transition:opacity 1s,visibility 1s}
+#intro:before{content:"";position:absolute;width:75vw;height:75vw;max-width:540px;max-height:540px;border-radius:50%;top:7%;left:50%;transform:translateX(-50%);background:linear-gradient(#ffda91,#ff8b9d);box-shadow:0 0 90px #ff83a8aa}
+.sun-lines{position:absolute;top:7%;left:50%;transform:translateX(-50%);width:min(75vw,540px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(to bottom,transparent 0 8%,#6c2b63 8.5% 10.5%);opacity:.65}
+.city{position:absolute;bottom:22%;left:0;width:100%;height:34%;opacity:.75;background:linear-gradient(90deg,transparent 0 3%,#15162e 3% 8%,transparent 8% 10%,#20203d 10% 17%,transparent 17% 20%,#17152e 20% 29%,transparent 29% 32%,#24203d 32% 40%,transparent 40% 43%,#17152e 43% 52%,transparent 52% 55%,#24203d 55% 64%,transparent 64% 68%,#17152e 68% 78%,transparent 78% 82%,#25203d 82% 91%,transparent 91%)}
+.palm{position:absolute;bottom:24%;font-size:clamp(70px,13vw,150px);filter:drop-shadow(0 0 12px #ff4fa377);opacity:.9}.palm.left{left:2%}.palm.right{right:2%;transform:scaleX(-1)}
+.intro-content{position:relative;z-index:2;text-align:center;width:min(900px,94vw);padding:25px 15px 9vh}
+.eyebrow{letter-spacing:.38em;text-transform:uppercase;color:#ffe0f1;font-size:11px;font-weight:800;text-shadow:0 0 15px var(--pink)}
+.intro-title{font-size:clamp(34px,7vw,76px);line-height:.98;margin:14px 0 8px;text-transform:uppercase;font-weight:950;letter-spacing:-.055em;text-shadow:4px 4px 0 #7e286b,0 0 28px #ff66b7}
+.intro-title span{color:#fff2b8}.intro-sub{color:#ffe7f1;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+.hero-car{width:min(590px,90vw);margin:15px auto -3px;display:block;filter:drop-shadow(0 22px 22px #080719aa);animation:floatcar 3.2s ease-in-out infinite}
+@keyframes floatcar{50%{transform:translateY(-8px)}}.enter-btn{border:1px solid #ffd4ef;background:linear-gradient(100deg,#ff4fa3,#b73cff);color:white;border-radius:999px;padding:15px 30px;font-weight:900;letter-spacing:.2em;box-shadow:0 0 28px #ff4fa388,0 7px 0 #74245f;transition:.2s}.enter-btn:active{transform:translateY(4px);box-shadow:0 0 15px #ff4fa3}
+#intro.leaving{opacity:0;visibility:hidden}.drive-away{animation:drive 1.15s ease-in forwards!important}@keyframes drive{to{transform:translate(110vw,15px) scale(.65);opacity:0}}
+#garage{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}#garage.ready{opacity:1;transform:none}
+header{padding:24px 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#11122b,#201431,#111b31);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto -10% -65px;height:100px;background:#ff4fa322;filter:blur(35px)}
+.wrap,main{max-width:1160px;margin:auto;position:relative;z-index:1}h1{margin:0;font-size:clamp(25px,5vw,42px);letter-spacing:-.04em;text-transform:uppercase}.brand{color:var(--pink);text-shadow:0 0 16px #ff4fa366}.subtitle{margin:6px 0 0;color:var(--muted);letter-spacing:.08em}
+main{padding:20px 15px 55px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat,.panel,.car{background:linear-gradient(145deg,#191a36,#111426);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px #0003}.stat{padding:15px;border-top:2px solid var(--pink)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:clamp(19px,3vw,27px);margin-top:5px;color:var(--cyan)}
+.panel{padding:17px;margin:17px 0}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h2{font-size:19px;margin:0 0 13px;color:#fff}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}
+input,select,textarea{background:#0b1022;color:var(--text);border:1px solid #414267;border-radius:10px;padding:11px;max-width:100%}.toolbar input{flex:1;min-width:170px}.toolbar select{min-width:135px}
+button{border:1px solid transparent;border-radius:10px;padding:11px 15px;background:linear-gradient(100deg,var(--pink),#b43dff);color:white;font-weight:800}button.secondary{background:#292b49;border-color:#48496c;color:var(--text)}button.danger{background:#a82d59;color:white}button:disabled{opacity:.55;cursor:wait}
+.loginrow{display:grid;grid-template-columns:1fr 1fr auto;gap:9px}.loginrow input{width:100%;min-width:0}.notice,.status{font-size:13px;line-height:1.5;color:var(--muted)}.status{margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.car{overflow:hidden;transition:transform .2s,border-color .2s}.car:hover{transform:translateY(-4px);border-color:var(--pink)}.photo{height:178px;background:radial-gradient(ellipse,#30305a,#080b18);display:flex;align-items:center;justify-content:center;color:var(--muted)}.photo img{width:100%;height:100%;object-fit:cover}.carbody{padding:13px}.car h3{margin:0 0 6px;font-size:17px}.meta{font-size:13px;line-height:1.6;color:var(--muted)}.price{font-weight:850;color:var(--gold);margin-top:8px}.tag{display:inline-block;border:1px solid #555078;border-radius:30px;padding:3px 8px;font-size:11px;color:#ffb8db;margin:5px 4px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:75px;resize:vertical}.full{grid-column:1/-1}.hidden{display:none!important}.empty{padding:30px;text-align:center;border:1px dashed #555078;border-radius:14px;color:var(--muted)}.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+.section-kicker{font-size:10px;letter-spacing:.22em;color:var(--cyan);font-weight:900;text-transform:uppercase;margin-bottom:6px}
+@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.loginrow,.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar select{flex:1}.palm{bottom:27%}.intro-content{padding-bottom:12vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<section id="intro" aria-label="Ulaz u garažu">
+  <div class="sun-lines"></div><div class="city"></div><div class="palm left">🌴</div><div class="palm right">🌴</div>
+  <div class="intro-content">
+    <div class="eyebrow">Welcome to the collection</div>
+    <div class="intro-title">Almin's <span>Diecast</span><br>Garage</div>
+    <div class="intro-sub">Vice City nights · Legendary machines</div>
+    <svg class="hero-car" id="heroCar" viewBox="0 0 760 300" role="img" aria-label="Sportski automobil ispred garaže">
+      <defs><linearGradient id="bodypaint" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffb2d8"/><stop offset=".45" stop-color="#f33c91"/><stop offset="1" stop-color="#7424a5"/></linearGradient><linearGradient id="glass" x1="0" x2="1"><stop stop-color="#55e9ed"/><stop offset="1" stop-color="#172b56"/></linearGradient></defs>
+      <ellipse cx="380" cy="255" rx="285" ry="24" fill="#08071b" opacity=".55"/>
+      <path d="M104 202 L137 164 Q155 149 221 143 L286 84 Q310 62 356 61 L476 65 Q510 68 539 102 L600 151 Q645 161 665 185 L675 218 L646 237 L112 237 L83 220Z" fill="url(#bodypaint)" stroke="#ffd0ed" stroke-width="5"/>
+      <path d="M242 139 L304 86 Q320 75 357 75 L390 76 L390 140Z" fill="url(#glass)" stroke="#ffc4e6" stroke-width="5"/>
+      <path d="M405 77 L471 81 Q493 84 514 110 L545 143 L405 140Z" fill="url(#glass)" stroke="#ffc4e6" stroke-width="5"/>
+      <path d="M406 147 L545 150 L589 169 L405 169Z" fill="#ff8bc3" opacity=".65"/>
+      <path d="M111 192 L178 178 L190 199 L112 211Z" fill="#fff5d2"/><path d="M610 177 L654 190 L660 208 L616 202Z" fill="#49f4ff"/>
+      <path d="M84 220 L675 220" stroke="#ffdbf1" stroke-width="5"/>
+      <circle cx="219" cy="229" r="49" fill="#080916" stroke="#a9a9c9" stroke-width="8"/><circle cx="219" cy="229" r="22" fill="#b8c2db"/><circle cx="219" cy="229" r="8" fill="#4a5271"/>
+      <circle cx="555" cy="229" r="49" fill="#080916" stroke="#a9a9c9" stroke-width="8"/><circle cx="555" cy="229" r="22" fill="#b8c2db"/><circle cx="555" cy="229" r="8" fill="#4a5271"/>
+      <path d="M92 240 L678 240" stroke="#ff4fa3" stroke-width="4" opacity=".8"/>
+    </svg>
+    <button class="enter-btn" id="enterBtn">▶ TAP TO ENTER</button>
+    <div class="intro-sub" style="margin-top:18px;font-size:10px">Turn up the volume · Enter the garage</div>
+  </div>
+</section>
+<div id="garage">
 <header><div class="wrap">
-  <h1>Almin's <span class="gold">Diecast Garage</span></h1>
+  <div class="section-kicker">Private collection · Est. 2026</div>
+  <h1>Almin's <span class="brand">Diecast Garage</span></h1>
   <p class="subtitle">Moja kolekcija. Moji modeli. Moja strast.</p>
 </div></header>
 <main>
@@ -45,244 +72,81 @@
     <div class="stat"><small>Ukupna procenjena vrednost</small><strong id="total">—</strong></div>
     <div class="stat"><small>Lista želja</small><strong id="wishcount">—</strong></div>
   </section>
-
   <section class="panel">
     <div class="topline"><h2>Administratorski pristup</h2><span id="authstate" class="status">Nisi prijavljen</span></div>
-    <div id="loginbox">
-      <div class="loginrow">
-        <input id="email" type="email" autocomplete="username" placeholder="Imejl adresa">
-        <input id="password" type="password" autocomplete="current-password" placeholder="Lozinka">
-        <button id="loginbtn">Prijavi se</button>
-      </div>
-      <p class="notice">Kolekcija je javna za pregled. Samo administratorski nalog može dodavati, menjati i brisati modele.</p>
-    </div>
+    <div id="loginbox"><div class="loginrow">
+      <input id="email" type="email" autocomplete="username" placeholder="Imejl adresa">
+      <input id="password" type="password" autocomplete="current-password" placeholder="Lozinka">
+      <button id="loginbtn">Prijavi se</button>
+    </div><p class="notice">Kolekcija je javna za pregled. Samo administratorski nalog može dodavati, menjati i brisati modele.</p></div>
     <div id="adminbar" class="actions hidden"><button id="addbtn">+ Dodaj model</button><button id="logoutbtn" class="secondary">Odjavi se</button></div>
     <div id="authmsg" class="status" role="status"></div>
   </section>
-
   <section id="editor" class="panel hidden">
     <div class="topline"><h2 id="formtitle">Dodaj model</h2><button id="closebtn" class="secondary" type="button">Zatvori</button></div>
-    <form id="model-form">
-      <input type="hidden" id="modelid">
-      <div class="formgrid">
-        <div class="field"><label for="name">Naziv modela *</label><input id="name" required maxlength="150" placeholder="Npr. BMW M3 E30"></div>
-        <div class="field"><label for="manufacturer">Proizvođač modela</label><input id="manufacturer" placeholder="Bburago, Norev, Minichamps..."></div>
-        <div class="field"><label for="scale">Razmera</label><select id="scale"><option value="">Izaberi</option><option>1:18</option><option>1:24</option><option>1:32</option><option>1:43</option><option>1:64</option><option>Drugo</option></select></div>
-        <div class="field"><label for="year">Godina automobila</label><input id="year" type="number" min="1886" max="2100" placeholder="2001"></div>
-        <div class="field"><label for="purchase">Plaćeno (KM)</label><input id="purchase" type="number" min="0" step="0.01" placeholder="0.00"></div>
-        <div class="field"><label for="value">Procenjena vrednost (KM)</label><input id="value" type="number" min="0" step="0.01" placeholder="0.00"></div>
-        <div class="field"><label for="condition">Stanje</label><select id="condition"><option value="">Nije navedeno</option><option>Novo, u kutiji</option><option>Odlično</option><option>Vrlo dobro</option><option>Dobro</option><option>Za restauraciju</option></select></div>
-        <div class="field"><label for="series">Serija / kolekcija</label><input id="series" placeholder="Npr. Kultni automobili"></div>
-        <div class="field full"><label for="photo">Fotografija modela</label><input id="photo" type="file" accept="image/*"></div>
-        <div class="field full"><label for="notes">Napomene</label><textarea id="notes" placeholder="Detalji, stanje kutije, gde je nabavljen..."></textarea></div>
-        <div class="field full"><label><input id="wishlist" type="checkbox" style="width:auto;vertical-align:middle"> Stavi na listu želja (model koji još nemam)</label></div>
-      </div>
-      <div class="actions"><button id="savebtn" type="submit">Sačuvaj model</button><button id="cancelbtn" type="button" class="secondary">Otkaži</button></div>
-      <div id="formmsg" class="status"></div>
-    </form>
+    <form id="model-form"><input type="hidden" id="modelid"><div class="formgrid">
+      <div class="field"><label for="name">Naziv modela *</label><input id="name" required maxlength="150" placeholder="Npr. BMW M3 E30"></div>
+      <div class="field"><label for="manufacturer">Proizvođač modela</label><input id="manufacturer" placeholder="Bburago, Norev, Minichamps..."></div>
+      <div class="field"><label for="scale">Razmera</label><select id="scale"><option value="">Izaberi</option><option>1:18</option><option>1:24</option><option>1:32</option><option>1:43</option><option>1:64</option><option>Drugo</option></select></div>
+      <div class="field"><label for="year">Godina automobila</label><input id="year" type="number" min="1886" max="2100" placeholder="2001"></div>
+      <div class="field"><label for="purchase">Plaćeno (KM)</label><input id="purchase" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label for="value">Procenjena vrednost (KM)</label><input id="value" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label for="condition">Stanje</label><select id="condition"><option value="">Nije navedeno</option><option>Novo, u kutiji</option><option>Odlično</option><option>Vrlo dobro</option><option>Dobro</option><option>Za restauraciju</option></select></div>
+      <div class="field"><label for="series">Serija / kolekcija</label><input id="series" placeholder="Npr. Kultni automobili"></div>
+      <div class="field full"><label for="photo">Fotografija modela</label><input id="photo" type="file" accept="image/*"></div>
+      <div class="field full"><label for="notes">Napomene</label><textarea id="notes" placeholder="Detalji, stanje kutije, gde je nabavljen..."></textarea></div>
+      <div class="field full"><label><input id="wishlist" type="checkbox" style="width:auto;vertical-align:middle"> Stavi na listu želja (model koji još nemam)</label></div>
+    </div><div class="actions"><button id="savebtn" type="submit">Sačuvaj model</button><button id="cancelbtn" type="button" class="secondary">Otkaži</button></div><div id="formmsg" class="status"></div></form>
   </section>
-
   <div class="toolbar">
     <input id="search" placeholder="Pretraži modele, proizvođače...">
     <select id="scaleFilter"><option value="">Sve razmere</option><option>1:18</option><option>1:24</option><option>1:32</option><option>1:43</option><option>1:64</option></select>
     <select id="viewFilter"><option value="collection">Kolekcija</option><option value="wishlist">Lista želja</option><option value="all">Svi modeli</option></select>
   </div>
   <div id="cards" class="grid"><div class="empty">Učitavam kolekciju…</div></div>
-  <p class="foot">Almin's Diecast Garage · Javni katalog kolekcije</p>
+  <p class="foot">ALMIN'S DIECAST GARAGE · Vice City Edition</p>
 </main>
-
+</div>
+<script>
+const enterBtn=document.getElementById('enterBtn');
+enterBtn.addEventListener('click',()=>{
+  const car=document.getElementById('heroCar');
+  car.classList.add('drive-away');
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(AudioCtx){const ctx=new AudioCtx();const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(65,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(190,ctx.currentTime+.45);osc.frequency.exponentialRampToValueAtTime(75,ctx.currentTime+1.15);gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.08,ctx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1.2);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+1.22);}
+  }catch(e){}
+  setTimeout(()=>{document.getElementById('intro').classList.add('leaving');document.getElementById('garage').classList.add('ready');},850);
+});
+</script>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
 const SUPABASE_URL = 'https://pxkoplibinciacxnbzft.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sry3qfPmMYmQou4M03-Rqg_xjpceH1w';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 let models = [], isAdmin = false;
-
 const money = n => new Intl.NumberFormat('sr-Latn-BA',{style:'currency',currency:'BAM'}).format(Number(n || 0));
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const setMsg = (id, value) => { $(id).textContent = value || ''; };
 const photoUrl = path => path ? supabase.storage.from('model-photos').getPublicUrl(path).data.publicUrl : '';
-
-function updateStats() {
-  const owned = models.filter(m => !m.is_wishlist);
-  $('count').textContent = owned.length;
-  $('wishcount').textContent = models.filter(m => m.is_wishlist).length;
-  $('total').textContent = money(owned.reduce((sum,m) => sum + Number(m.estimated_value || 0),0));
+function updateStats(){const owned=models.filter(m=>!m.is_wishlist);$('count').textContent=owned.length;$('wishcount').textContent=models.filter(m=>m.is_wishlist).length;$('total').textContent=money(owned.reduce((sum,m)=>sum+Number(m.estimated_value||0),0));}
+function render(){
+ updateStats();const q=$('search').value.trim().toLocaleLowerCase('sr'),scale=$('scaleFilter').value,view=$('viewFilter').value;
+ const list=models.filter(m=>{if(view==='collection'&&m.is_wishlist)return false;if(view==='wishlist'&&!m.is_wishlist)return false;if(scale&&m.scale!==scale)return false;const searchable=[m.name,m.manufacturer,m.series,m.year,m.notes].join(' ').toLocaleLowerCase('sr');return !q||searchable.includes(q);});
+ if(!list.length){$('cards').innerHTML='<div class="empty">Još nema modela za prikaz u ovoj kategoriji.</div>';return;}
+ $('cards').innerHTML=list.map(m=>{const image=m.photo_path?`<img src="${esc(photoUrl(m.photo_path))}" alt="${esc(m.name)}" loading="lazy">`:'<span>Fotografija nije dodata</span>';return `<article class="car"><div class="photo">${image}</div><div class="carbody"><h3>${esc(m.name)}</h3><div class="meta">${esc(m.manufacturer||'Proizvođač nije naveden')}<br>${esc(m.scale||'Razmera nije navedena')}${m.year?' · '+esc(m.year):''}<br>${esc(m.series||'')}</div>${m.is_wishlist?'<span class="tag">LISTA ŽELJA</span>':''}${m.condition?`<span class="tag">${esc(m.condition)}</span>`:''}${m.estimated_value!==null&&m.estimated_value!==''?`<div class="price">${money(m.estimated_value)}</div>`:''}${m.notes?`<p class="meta">${esc(m.notes)}</p>`:''}${isAdmin?`<div class="actions"><button class="secondary" data-edit="${m.id}">Izmeni</button><button class="danger" data-delete="${m.id}">Obriši</button></div>`:''}</div></article>`;}).join('');
 }
-
-function render() {
-  updateStats();
-  const q = $('search').value.trim().toLocaleLowerCase('sr');
-  const scale = $('scaleFilter').value;
-  const view = $('viewFilter').value;
-  const list = models.filter(m => {
-    if (view === 'collection' && m.is_wishlist) return false;
-    if (view === 'wishlist' && !m.is_wishlist) return false;
-    if (scale && m.scale !== scale) return false;
-    const searchable = [m.name,m.manufacturer,m.series,m.year,m.notes].join(' ').toLocaleLowerCase('sr');
-    return !q || searchable.includes(q);
-  });
-  if (!list.length) {
-    $('cards').innerHTML = '<div class="empty">Još nema modela za prikaz u ovoj kategoriji.</div>';
-    return;
-  }
-  $('cards').innerHTML = list.map(m => {
-    const image = m.photo_path
-      ? `<img src="${esc(photoUrl(m.photo_path))}" alt="${esc(m.name)}" loading="lazy">`
-      : '<span>Fotografija nije dodata</span>';
-    return `<article class="car">
-      <div class="photo">${image}</div>
-      <div class="carbody">
-        <h3>${esc(m.name)}</h3>
-        <div class="meta">${esc(m.manufacturer || 'Proizvođač nije naveden')}<br>
-        ${esc(m.scale || 'Razmera nije navedena')}${m.year ? ' · ' + esc(m.year) : ''}<br>
-        ${esc(m.series || '')}</div>
-        ${m.is_wishlist ? '<span class="tag">LISTA ŽELJA</span>' : ''}
-        ${m.condition ? `<span class="tag">${esc(m.condition)}</span>` : ''}
-        ${m.estimated_value !== null && m.estimated_value !== '' ? `<div class="price">${money(m.estimated_value)}</div>` : ''}
-        ${m.notes ? `<p class="meta">${esc(m.notes)}</p>` : ''}
-        ${isAdmin ? `<div class="actions"><button class="secondary" data-edit="${m.id}">Izmeni</button><button class="danger" data-delete="${m.id}">Obriši</button></div>` : ''}
-      </div>
-    </article>`;
-  }).join('');
-}
-
-async function loadModels() {
-  $('cards').innerHTML = '<div class="empty">Učitavam kolekciju…</div>';
-  const {data,error} = await supabase.from('models').select('*').order('created_at',{ascending:false});
-  if (error) {
-    $('cards').innerHTML = `<div class="empty">Greška pri učitavanju: ${esc(error.message)}</div>`;
-    return;
-  }
-  models = data || [];
-  render();
-}
-
-async function refreshAdmin(user) {
-  isAdmin = false;
-  if (user) {
-    const {data,error} = await supabase.rpc('is_admin');
-    isAdmin = !error && data === true;
-  }
-  $('loginbox').classList.toggle('hidden',!!user);
-  $('adminbar').classList.toggle('hidden',!isAdmin);
-  $('authstate').textContent = isAdmin ? 'Administrator: ' + (user.email || 'prijavljen') : (user ? 'Prijavljen nalog nema administratorska prava' : 'Nisi prijavljen');
-  if (user && !isAdmin) setMsg('authmsg','Nalog je prijavljen, ali nije prepoznat kao administrator. Proveri administratorski unos u Supabase tabeli admin_users.');
-  else setMsg('authmsg','');
-  render();
-}
-
-function openEditor(model=null) {
-  $('model-form').reset();
-  $('modelid').value = model?.id || '';
-  $('formtitle').textContent = model ? 'Izmeni model' : 'Dodaj model';
-  $('name').value = model?.name || '';
-  $('manufacturer').value = model?.manufacturer || '';
-  $('scale').value = model?.scale || '';
-  $('year').value = model?.year || '';
-  $('purchase').value = model?.purchase_price ?? '';
-  $('value').value = model?.estimated_value ?? '';
-  $('condition').value = model?.condition || '';
-  $('series').value = model?.series || '';
-  $('notes').value = model?.notes || '';
-  $('wishlist').checked = !!model?.is_wishlist;
-  setMsg('formmsg','');
-  $('editor').classList.remove('hidden');
-  window.scrollTo({top:$('editor').getBoundingClientRect().top + window.scrollY - 8,behavior:'smooth'});
-}
-function closeEditor() { $('editor').classList.add('hidden'); $('model-form').reset(); setMsg('formmsg',''); }
-
-$('loginbtn').addEventListener('click', async () => {
-  setMsg('authmsg','Prijavljujem…');
-  const {data,error} = await supabase.auth.signInWithPassword({
-    email:$('email').value.trim(), password:$('password').value
-  });
-  if (error) { setMsg('authmsg','Greška pri prijavi: ' + error.message); return; }
-  await refreshAdmin(data.user);
-});
-$('logoutbtn').addEventListener('click', async () => {
-  await supabase.auth.signOut();
-  await refreshAdmin(null);
-  closeEditor();
-});
-$('addbtn').addEventListener('click',()=>openEditor());
-$('closebtn').addEventListener('click',closeEditor);
-$('cancelbtn').addEventListener('click',closeEditor);
-$('search').addEventListener('input',render);
-$('scaleFilter').addEventListener('change',render);
-$('viewFilter').addEventListener('change',render);
-
-$('cards').addEventListener('click',async e=>{
-  const edit = e.target.closest('[data-edit]');
-  const del = e.target.closest('[data-delete]');
-  if (edit) {
-    const model = models.find(m=>m.id===edit.dataset.edit);
-    if (model) openEditor(model);
-  }
-  if (del) {
-    const model = models.find(m=>m.id===del.dataset.delete);
-    if (!model || !confirm(`Obrisati model „${model.name}“?`)) return;
-    const {error} = await supabase.from('models').delete().eq('id',model.id);
-    if (error) { alert('Greška pri brisanju: '+error.message); return; }
-    if (model.photo_path) await supabase.storage.from('model-photos').remove([model.photo_path]);
-    await loadModels();
-  }
-});
-
-$('model-form').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if (!isAdmin) { setMsg('formmsg','Nemaš administratorska prava.'); return; }
-  const id = $('modelid').value;
-  const oldModel = models.find(m=>m.id===id);
-  let photoPath = oldModel?.photo_path || null;
-  const file = $('photo').files[0];
-  $('savebtn').disabled = true;
-  setMsg('formmsg','Čuvam model…');
-  try {
-    if (file) {
-      if (!file.type.startsWith('image/')) throw new Error('Izaberi fotografiju.');
-      if (file.size > 8*1024*1024) throw new Error('Fotografija mora biti manja od 8 MB.');
-      const extension = (file.name.split('.').pop() || 'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase() || 'jpg';
-      const path = `${crypto.randomUUID()}.${extension}`;
-      const {error:uploadError} = await supabase.storage.from('model-photos').upload(path,file,{contentType:file.type,upsert:false});
-      if (uploadError) throw uploadError;
-      if (photoPath) await supabase.storage.from('model-photos').remove([photoPath]);
-      photoPath = path;
-    }
-    const payload = {
-      name:$('name').value.trim(),
-      manufacturer:$('manufacturer').value.trim() || null,
-      scale:$('scale').value || null,
-      year:$('year').value ? Number($('year').value) : null,
-      series:$('series').value.trim() || null,
-      purchase_price:$('purchase').value ? Number($('purchase').value) : null,
-      estimated_value:$('value').value ? Number($('value').value) : null,
-      condition:$('condition').value || null,
-      notes:$('notes').value.trim() || null,
-      photo_path:photoPath,
-      is_wishlist:$('wishlist').checked
-    };
-    const result = id
-      ? await supabase.from('models').update(payload).eq('id',id)
-      : await supabase.from('models').insert(payload);
-    if (result.error) throw result.error;
-    closeEditor();
-    await loadModels();
-  } catch (error) {
-    setMsg('formmsg','Nije sačuvano: ' + (error.message || String(error)));
-  } finally {
-    $('savebtn').disabled = false;
-  }
-});
-
-const {data:{session}} = await supabase.auth.getSession();
-await refreshAdmin(session?.user || null);
-supabase.auth.onAuthStateChange((_event,newSession)=>{
-  refreshAdmin(newSession?.user || null);
-});
-await loadModels();
+async function loadModels(){$('cards').innerHTML='<div class="empty">Učitavam kolekciju…</div>';const {data,error}=await supabase.from('models').select('*').order('created_at',{ascending:false});if(error){$('cards').innerHTML=`<div class="empty">Greška pri učitavanju: ${esc(error.message)}</div>`;return;}models=data||[];render();}
+async function refreshAdmin(user){isAdmin=false;if(user){const {data,error}=await supabase.rpc('is_admin');isAdmin=!error&&data===true;}$('loginbox').classList.toggle('hidden',!!user);$('adminbar').classList.toggle('hidden',!isAdmin);$('authstate').textContent=isAdmin?'Administrator: '+(user.email||'prijavljen'):(user?'Prijavljen nalog nema administratorska prava':'Nisi prijavljen');if(user&&!isAdmin)setMsg('authmsg','Nalog je prijavljen, ali nije prepoznat kao administrator. Proveri administratorski unos u Supabase tabeli admin_users.');else setMsg('authmsg','');render();}
+function openEditor(model=null){$('model-form').reset();$('modelid').value=model?.id||'';$('formtitle').textContent=model?'Izmeni model':'Dodaj model';$('name').value=model?.name||'';$('manufacturer').value=model?.manufacturer||'';$('scale').value=model?.scale||'';$('year').value=model?.year||'';$('purchase').value=model?.purchase_price??'';$('value').value=model?.estimated_value??'';$('condition').value=model?.condition||'';$('series').value=model?.series||'';$('notes').value=model?.notes||'';$('wishlist').checked=!!model?.is_wishlist;setMsg('formmsg','');$('editor').classList.remove('hidden');window.scrollTo({top:$('editor').getBoundingClientRect().top+window.scrollY-8,behavior:'smooth'});}
+function closeEditor(){$('editor').classList.add('hidden');$('model-form').reset();setMsg('formmsg','');}
+$('loginbtn').addEventListener('click',async()=>{setMsg('authmsg','Prijavljujem…');const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){setMsg('authmsg','Greška pri prijavi: '+error.message);return;}await refreshAdmin(data.user);});
+$('logoutbtn').addEventListener('click',async()=>{await supabase.auth.signOut();await refreshAdmin(null);closeEditor();});
+$('addbtn').addEventListener('click',()=>openEditor());$('closebtn').addEventListener('click',closeEditor);$('cancelbtn').addEventListener('click',closeEditor);$('search').addEventListener('input',render);$('scaleFilter').addEventListener('change',render);$('viewFilter').addEventListener('change',render);
+$('cards').addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){const model=models.find(m=>m.id===edit.dataset.edit);if(model)openEditor(model);}if(del){const model=models.find(m=>m.id===del.dataset.delete);if(!model||!confirm(`Obrisati model „${model.name}“?`))return;const {error}=await supabase.from('models').delete().eq('id',model.id);if(error){alert('Greška pri brisanju: '+error.message);return;}if(model.photo_path)await supabase.storage.from('model-photos').remove([model.photo_path]);await loadModels();}});
+$('model-form').addEventListener('submit',async e=>{e.preventDefault();if(!isAdmin){setMsg('formmsg','Nemaš administratorska prava.');return;}const id=$('modelid').value,oldModel=models.find(m=>m.id===id);let photoPath=oldModel?.photo_path||null;const file=$('photo').files[0];$('savebtn').disabled=true;setMsg('formmsg','Čuvam model…');try{if(file){if(!file.type.startsWith('image/'))throw new Error('Izaberi fotografiju.');if(file.size>8*1024*1024)throw new Error('Fotografija mora biti manja od 8 MB.');const extension=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase()||'jpg';const path=`${crypto.randomUUID()}.${extension}`;const {error:uploadError}=await supabase.storage.from('model-photos').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;if(photoPath)await supabase.storage.from('model-photos').remove([photoPath]);photoPath=path;}const payload={name:$('name').value.trim(),manufacturer:$('manufacturer').value.trim()||null,scale:$('scale').value||null,year:$('year').value?Number($('year').value):null,series:$('series').value.trim()||null,purchase_price:$('purchase').value?Number($('purchase').value):null,estimated_value:$('value').value?Number($('value').value):null,condition:$('condition').value||null,notes:$('notes').value.trim()||null,photo_path:photoPath,is_wishlist:$('wishlist').checked};const result=id?await supabase.from('models').update(payload).eq('id',id):await supabase.from('models').insert(payload);if(result.error)throw result.error;closeEditor();await loadModels();}catch(error){setMsg('formmsg','Nije sačuvano: '+(error.message||String(error)));}finally{$('savebtn').disabled=false;}});
+const {data:{session}}=await supabase.auth.getSession();await refreshAdmin(session?.user||null);supabase.auth.onAuthStateChange((_event,newSession)=>{refreshAdmin(newSession?.user||null);});await loadModels();
 </script>
 </body>
 </html>
